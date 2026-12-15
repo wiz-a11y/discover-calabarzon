@@ -1,0 +1,72 @@
+PHOTO CHECKLIST for the province pages
+Put each file in public/images/<province>/ as .jpg (about 1800px on the long side, 200-350 KB; squoosh.app quality ~72).
+Missing files show a pastel placeholder, so you can add photos gradually. Check each photo's license and credit the photographer.
+Hero falls back to your existing public/images/provinces/<province>.jpg when hero.jpg is absent.
+
+Tip: the gallery reuses these same files (no extra photos needed).
+
+=== CAVITE  (public/images/cavite/) ===
+hero.jpg  - wide landscape, calm upper area; e.g. the province's signature view
+dest-1.jpg  - Aguinaldo Shrine (Kawit)
+dest-2.jpg  - Imus Heritage Park (Imus)
+dest-3.jpg  - Corregidor Island (Manila Bay, Cavite City)
+dest-4.jpg  - Tagaytay Ridge (Tagaytay)
+food-1.jpg  - Pancit Puso
+food-2.jpg  - Bibingkoy
+food-3.jpg  - Tamales
+heritage-1.jpg  - Bonifacio Trial House (Maragondon)
+heritage-2.jpg  - Maragondon Church (Maragondon)
+heritage-3.jpg  - Imus Cathedral (Imus)
+
+=== LAGUNA  (public/images/laguna/) ===
+hero.jpg  - wide landscape, calm upper area; e.g. the province's signature view
+dest-1.jpg  - Pagsanjan Falls (Pagsanjan and Cavinti)
+dest-2.jpg  - Seven Lakes of San Pablo (San Pablo City)
+dest-3.jpg  - Los Baños Hot Springs (Los Baños and Calamba)
+dest-4.jpg  - Hulugan Falls (Luisiana)
+food-1.jpg  - Buko Pie
+food-2.jpg  - Espasol
+food-3.jpg  - Kesong Puti
+heritage-1.jpg  - Rizal Shrine (Calamba)
+heritage-2.jpg  - Nagcarlan Underground Cemetery (Nagcarlan)
+heritage-3.jpg  - Pila Historic Town (Pila)
+
+=== BATANGAS  (public/images/batangas/) ===
+hero.jpg  - wide landscape, calm upper area; e.g. the province's signature view
+dest-1.jpg  - Taal Volcano and Lake (Talisay, Tagaytay view)
+dest-2.jpg  - Anilao (Mabini)
+dest-3.jpg  - Laiya Beach (San Juan)
+dest-4.jpg  - Verde Island (Batangas City)
+food-1.jpg  - Batangas Lomi
+food-2.jpg  - Kapeng Barako
+food-3.jpg  - Bulalo
+heritage-1.jpg  - Taal Heritage Town (Taal)
+heritage-2.jpg  - Mabini Shrine (Tanauan)
+heritage-3.jpg  - Malabrigo Lighthouse (Lobo)
+
+=== RIZAL  (public/images/rizal/) ===
+hero.jpg  - wide landscape, calm upper area; e.g. the province's signature view
+dest-1.jpg  - Masungi Georeserve (Baras)
+dest-2.jpg  - Pinto Art Museum (Antipolo)
+dest-3.jpg  - Hinulugang Taktak National Park (Antipolo)
+dest-4.jpg  - Mount Daraitan (Tanay)
+food-1.jpg  - Suman
+food-2.jpg  - Sapin-Sapin
+food-3.jpg  - Local Kakanin
+heritage-1.jpg  - Antipolo Cathedral (Antipolo)
+heritage-2.jpg  - Angono Petroglyphs (Angono and Binangonan)
+heritage-3.jpg  - Botong Francisco Museum (Angono)
+
+=== QUEZON  (public/images/quezon/) ===
+hero.jpg  - wide landscape, calm upper area; e.g. the province's signature view
+dest-1.jpg  - Borawan Island (Padre Burgos)
+dest-2.jpg  - Kamay ni Hesus Shrine (Lucban)
+dest-3.jpg  - Quezon National Forest Park (Atimonan and Pagbilao)
+dest-4.jpg  - Pagbilao Mangrove Forest (Pagbilao)
+food-1.jpg  - Pancit Habhab
+food-2.jpg  - Lucban Longganisa
+food-3.jpg  - Puto Bao
+heritage-1.jpg  - The Pahiyas Festival (Lucban)
+heritage-2.jpg  - Old Towns of the Foothills (Lucban, Sariaya, Tayabas)
+heritage-3.jpg  - Malagonlong Bridge (Tayabas)
+

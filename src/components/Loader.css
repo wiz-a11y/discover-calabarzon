@@ -1,0 +1,8 @@
+.loader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;
+  background:linear-gradient(160deg,#fffaf2 0%,#ffe6d3 45%,#d9ecf9 100%)}
+.ld-inner{display:grid;gap:1.4rem;justify-items:center;padding:var(--pad)}
+.ld-word{display:flex;overflow:hidden;font-size:clamp(2rem,8vw,5rem);letter-spacing:.12em;padding-bottom:.1em}
+.ld-word span{display:inline-block}
+.ld-track{width:min(260px,60vw);height:2px;background:rgba(28,43,61,.12);overflow:hidden;border-radius:2px}
+.ld-bar{height:100%;background:linear-gradient(90deg,var(--sky-deep),#f3b48f,var(--lavender));transform:scaleX(0);transform-origin:left}
+.ld-count{font-variant-numeric:tabular-nums;color:var(--ink-soft);font-size:.9rem}

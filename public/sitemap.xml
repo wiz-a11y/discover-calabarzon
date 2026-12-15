@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://your-domain.com/</loc><lastmod>2026-12-15</lastmod><priority>1.0</priority></url>
+  <url><loc>https://your-domain.com/about</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://your-domain.com/places</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://your-domain.com/food</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://your-domain.com/heritage</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://your-domain.com/history</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://your-domain.com/province/cavite</loc><lastmod>2026-12-15</lastmod><priority>0.9</priority></url>
+  <url><loc>https://your-domain.com/province/laguna</loc><lastmod>2026-12-15</lastmod><priority>0.9</priority></url>
+  <url><loc>https://your-domain.com/province/batangas</loc><lastmod>2026-12-15</lastmod><priority>0.9</priority></url>
+  <url><loc>https://your-domain.com/province/rizal</loc><lastmod>2026-12-15</lastmod><priority>0.9</priority></url>
+  <url><loc>https://your-domain.com/province/quezon</loc><lastmod>2026-12-15</lastmod><priority>0.9</priority></url>
+</urlset>

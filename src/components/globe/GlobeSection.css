@@ -1,0 +1,50 @@
+.globe-sec{position:relative;z-index:3;overflow:hidden;padding:clamp(4.5rem,9vw,8rem) 0 clamp(2.5rem,5vw,4rem);border-radius:56px 56px 0 0;
+  background:radial-gradient(60% 40% at 15% 20%,rgba(255,223,200,.8),transparent 70%),radial-gradient(55% 45% at 85% 70%,rgba(190,224,250,.8),transparent 70%),
+  linear-gradient(180deg,var(--ivory) 0%,#eef6fb 45%,#f6f1ff 80%,var(--ivory) 100%)}
+.gl-head{display:grid;justify-items:center;text-align:center;gap:.9rem;padding:0 var(--pad);max-width:60rem;margin:0 auto}
+.gl-head h2{font-size:clamp(2.2rem,1.1rem + 4.6vw,5.2rem);letter-spacing:.06em;line-height:1}
+.gl-sub{font-family:var(--serif);font-style:italic;font-size:clamp(1.3rem,1rem + 1.4vw,2.1rem);line-height:1.2}
+.gl-copy{color:var(--ink-soft);max-width:46ch}
+
+.gl-stage{position:relative;height:clamp(600px,90svh,940px);margin-top:clamp(.5rem,2vw,1.5rem)}
+.gl-canvas{position:absolute;inset:0;cursor:grab}
+.gl-canvas:active{cursor:grabbing}
+.gl-canvas canvas{display:block;width:100%!important;height:100%!important;outline:none}
+.gl-nogl{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:2rem;color:var(--ink-soft)}
+
+.gl-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.gl-label{position:absolute;left:0;top:0;opacity:0;pointer-events:none;border:0;cursor:pointer;font:inherit;font-size:.88rem;font-weight:600;color:var(--ink);
+  padding:.4rem .95rem;border-radius:999px;white-space:nowrap;will-change:transform,opacity;transition:background .3s,color .3s,box-shadow .3s}
+.gl-label:hover,.gl-label.hov{background:rgba(255,255,255,.96);box-shadow:0 10px 24px -12px rgba(60,90,130,.6);color:var(--ink)}
+.gl-label.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+/* CALABARZON marker: a zero-size anchor exactly on the region point, with a hairline leader to a small caption set apart from the pins */
+.gl-cluster{position:absolute;left:0;top:0;width:0;height:0;padding:0;border:0;background:none;opacity:0;pointer-events:none;cursor:pointer;font:inherit;color:var(--ink);will-change:transform,opacity}
+.gl-cl-ring{position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;border:1.5px solid rgba(240,138,93,.9);background:rgba(255,255,255,.35);box-shadow:0 0 0 4px rgba(255,255,255,.35)}
+.gl-cl-ring::after{content:'';position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(240,138,93,.55);animation:glping 2.6s ease-out infinite}
+@keyframes glping{from{transform:scale(.7);opacity:.9}to{transform:scale(1.9);opacity:0}}
+.gl-cl-line{position:absolute;left:9px;top:-1px;width:54px;height:1px;background:linear-gradient(90deg,rgba(28,43,61,.55),rgba(28,43,61,.15));transform-origin:0 50%;transform:rotate(-32deg)}
+.gl-cl-text{position:absolute;left:58px;top:-48px;display:grid;gap:.1rem;white-space:nowrap;padding:.32rem .7rem;border-radius:12px;pointer-events:inherit;
+  background:rgba(255,255,255,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.75);
+  font-family:var(--sans);font-size:.66rem;font-weight:600;letter-spacing:.2em;color:var(--ink);transition:background .3s}
+.gl-cl-text small{font-size:.62rem;font-weight:400;letter-spacing:.06em;color:var(--ink-soft)}
+.gl-cluster:hover .gl-cl-text{background:rgba(255,255,255,.85)}
+@media (prefers-reduced-motion:reduce){.gl-cl-ring::after{animation:none}}
+.gl-controls{position:absolute;right:var(--pad);bottom:5.5rem;display:grid;gap:.5rem}
+.gl-controls button{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font-size:1.3rem;color:var(--ink);cursor:pointer;transition:transform .3s,background .3s}
+.gl-controls button:hover{transform:translateY(-2px);background:rgba(255,255,255,.9)}
+.gl-hint{position:absolute;left:var(--pad);bottom:1.2rem;font-size:.8rem;color:var(--ink-soft);letter-spacing:.04em}
+.gl-selector{position:absolute;left:50%;bottom:1rem;translate:-50% 0;display:flex;gap:.2rem;padding:.35rem;border-radius:999px;max-width:calc(100% - 1.5rem);overflow-x:auto;scrollbar-width:none}
+.gl-selector::-webkit-scrollbar{display:none}
+.gl-selector button{flex:none;border:0;background:transparent;padding:.5rem 1rem;border-radius:999px;font:inherit;font-size:.9rem;font-weight:500;color:var(--ink-soft);cursor:pointer;transition:background .3s,color .3s}
+.gl-selector button:hover{color:var(--ink)}
+.gl-selector button.on{background:var(--ink);color:#fff}
+
+
+@media (max-width:860px){
+  .gl-cl-text small{display:none}.gl-cl-text{left:50px;top:-40px;font-size:.6rem;padding:.28rem .55rem}.gl-cl-line{width:44px}
+  .gl-stage{height:max(640px,92svh)}
+  .gl-label:not(.on){display:none}
+  .gl-controls{bottom:auto;top:.4rem;right:.75rem}
+  .gl-hint{left:50%;translate:-50% 0;bottom:3.6rem;white-space:nowrap}
+}
+@media (prefers-reduced-motion:reduce){.gl-explore,.gl-controls button{transition:none}}

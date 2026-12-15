@@ -1,0 +1,10 @@
+.ft{position:relative;z-index:4;padding:clamp(3rem,6vw,5rem) var(--pad) 1.6rem;background:linear-gradient(180deg,var(--ivory),#eef6fb 60%,#f5f0ff)}
+.ft-in{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(2,minmax(0,1fr)) minmax(0,1.8fr);gap:clamp(1.5rem,4vw,3.5rem);max-width:1360px;margin:0 auto}
+.ft h2{font-family:var(--sans);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);font-weight:500;margin-bottom:.9rem}
+.ft ul{list-style:none;padding:0;display:grid;gap:.45rem}.ft a{color:var(--ink);transition:opacity .3s}.ft a:hover{opacity:.6}
+.ft-brand strong{font-family:var(--serif);font-weight:400;font-size:1.7rem;letter-spacing:.08em}.ft-brand p,.ft-credits p{color:var(--ink-soft);font-size:.88rem;line-height:1.55;margin-top:.7rem;max-width:42ch}
+.ft-top{margin-top:1.2rem;padding:.55rem 1.1rem;border-radius:999px;border:1px solid rgba(28,43,61,.2);background:rgba(255,255,255,.7);font:inherit;font-size:.86rem;color:var(--ink);cursor:pointer;transition:background .3s}.ft-top:hover{background:#fff}
+.ft-fine{max-width:1360px;margin:clamp(2rem,4vw,3rem) auto 0;padding-top:1.2rem;border-top:1px solid rgba(28,43,61,.12);font-size:.78rem;color:var(--ink-soft)}
+.eb{display:grid;gap:.8rem;justify-items:center;text-align:center;padding:2.4rem 1.4rem;border-radius:26px;background:rgba(255,255,255,.7);color:var(--ink-soft)}
+.eb button{padding:.55rem 1.2rem;border-radius:999px;border:0;background:var(--ink);color:#fff;font:inherit;cursor:pointer}
+@media (max-width:900px){.ft-in{grid-template-columns:1fr 1fr}.ft-brand,.ft-credits{grid-column:1/-1}}

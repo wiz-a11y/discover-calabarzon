@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 640" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <filter id="cloud" x="-15%" y="-30%" width="130%" height="160%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.005 0.011" numOctaves="4" seed="23" result="warp"/>
+      <feDisplacementMap in="SourceGraphic" in2="warp" scale="260" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+      <feGaussianBlur in="shape" stdDeviation="24" result="soft"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.013" numOctaves="5" seed="8" result="tex"/>
+      <feColorMatrix in="tex" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.8 -0.35" result="texA"/>
+      <feComposite in="soft" in2="texA" operator="arithmetic" k1="0.9" k2="0.5" k3="0" k4="0"/>
+    </filter>
+  </defs>
+  <g filter="url(#cloud)" fill="#D5D3CC">
+    <ellipse cx="260" cy="400" rx="280" ry="85"/>
+    <ellipse cx="560" cy="330" rx="200" ry="70"/>
+    <ellipse cx="900" cy="420" rx="340" ry="95"/>
+    <ellipse cx="1250" cy="350" rx="260" ry="80"/>
+    <ellipse cx="1500" cy="430" rx="220" ry="60"/>
+    <ellipse cx="700" cy="470" rx="300" ry="50"/>
+  </g>
+</svg>

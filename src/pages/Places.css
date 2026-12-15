@@ -1,0 +1,12 @@
+.pl{padding:clamp(7rem,14vh,9rem) 0 clamp(4rem,8vw,7rem);background:linear-gradient(180deg,#eef6fb,var(--ivory) 45%,#f5f0ff)}
+.pl-head{display:grid;gap:1rem;max-width:62rem;padding:0 var(--pad);margin:0 auto clamp(2rem,5vw,3.5rem);text-align:center;justify-items:center}
+.pl-head h1{font-size:clamp(2.4rem,1.2rem + 5vw,5.4rem);line-height:1}
+.pl-head>p:not(.ex-loc){color:var(--ink-soft);max-width:48ch}
+.pl-filter{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;margin-top:.6rem}
+.pl-filter button{border:1px solid rgba(28,43,61,.18);background:rgba(255,255,255,.6);padding:.5rem 1.1rem;border-radius:999px;font:inherit;font-size:.9rem;color:var(--ink-soft);cursor:pointer;transition:background .3s,color .3s}
+.pl-filter button:hover{background:#fff;color:var(--ink)}.pl-filter button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pl-prov{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;max-width:1360px;margin:clamp(3rem,6vw,5rem) auto 0;padding:0 var(--pad)}
+.pl-card{display:grid;gap:.4rem;text-align:left;padding:1.4rem 1.5rem;border-radius:26px;border:1px solid rgba(255,255,255,.8);cursor:pointer;font:inherit;color:var(--ink);
+  background:linear-gradient(150deg,var(--ta),var(--tb));transition:transform .4s,box-shadow .4s}
+.pl-card:hover{transform:translateY(-4px);box-shadow:0 22px 40px -22px rgba(60,90,130,.6)}
+.pl-card strong{font-family:var(--serif);font-weight:400;font-size:2rem;line-height:1}.pl-card span{font-size:.88rem;color:var(--ink-soft)}.pl-card em{font-style:normal;font-weight:600;font-size:.9rem}

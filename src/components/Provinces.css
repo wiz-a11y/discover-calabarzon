@@ -1,0 +1,77 @@
+.provinces{position:relative;z-index:3;padding:clamp(4.5rem,9vw,8rem) var(--pad) clamp(5rem,10vw,8rem);border-radius:56px 56px 0 0;
+  background:linear-gradient(180deg,var(--ivory) 0%,#eef6fb 18%,#f5f0ff 40%,#fff3e8 62%,#eaf6ef 82%,var(--ivory) 100%)}
+.pv-wrap{max-width:1360px;margin:0 auto}
+
+/* ---------- introduction ---------- */
+.pv-intro-block{position:relative;isolation:isolate;padding-bottom:clamp(1rem,3vw,2.5rem)}
+.pv-intro-block::before{content:'';position:absolute;z-index:-1;right:-8%;top:-30%;width:55%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,223,200,.75),transparent 66%);filter:blur(34px)}
+.pv-intro-block::after{content:'';position:absolute;z-index:-1;left:-12%;bottom:-20%;width:50%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,rgba(190,224,250,.7),transparent 66%);filter:blur(34px)}
+.pv-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(1.5rem,5vw,5rem);align-items:end}
+.pv-head h2{font-size:clamp(2.2rem,1.2rem + 3.6vw,4.4rem);line-height:1.02;max-width:15ch}
+.pv-head p{color:var(--ink-soft);max-width:46ch;padding-bottom:.4rem}
+.pv-dc-list{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;gap:clamp(.8rem,3vw,3rem);
+  margin-top:clamp(3rem,7vw,5.5rem)}
+.pv-dc-list a{display:grid;gap:.7rem;justify-items:start}
+.pv-dc-frag{display:block;overflow:hidden;padding:.04em .02em .12em;font-family:var(--serif);font-size:clamp(2.2rem,.8rem + 6.2vw,6.6rem);line-height:.95}
+.pv-dc-frag span{display:block;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.pv-dc-line{display:block;width:100%;height:1px;background:rgba(28,43,61,.25);transform-origin:left;transition:background .3s}
+.pv-dc-name{font-size:.9rem;color:var(--ink-soft);transition:color .3s}
+.pv-dc-list a:hover .pv-dc-frag span{transform:translateY(-4px)}
+.pv-dc-list a:hover .pv-dc-line{background:var(--ink)}.pv-dc-list a:hover .pv-dc-name{color:var(--ink)}
+
+/* ---------- province rows: identical structure, mirrored ---------- */
+.pv-row{--gap:clamp(1.5rem,4vw,4.5rem);position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);
+  align-items:center;margin-top:clamp(5rem,10vw,9rem);scroll-margin-top:5.5rem}
+.pv-row::before{content:'';position:absolute;z-index:-1;left:-8%;top:5%;width:58%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,var(--tint),transparent 68%);filter:blur(34px);opacity:.7}
+.pv-row.rev::before{left:auto;right:-8%}
+
+.pv-fig{grid-column:1/7;grid-row:1;justify-self:start;position:relative;overflow:hidden;isolation:isolate;
+  width:min(100%,calc(84svh * .8));aspect-ratio:4/5;border-radius:999px 999px 40px 40px;
+  box-shadow:0 40px 80px -42px rgba(60,90,130,.55);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.rev .pv-fig{grid-column:7/13;justify-self:end;border-radius:40px 240px 40px 240px}
+.pv-row:hover .pv-fig{transform:scale(1.012)}
+.pv-scale{position:absolute;inset:0;transform-origin:50% 55%}
+.pv-img,.pv-ph{position:absolute;left:0;top:-7%;width:100%;height:114%;object-fit:cover;display:block;transition:scale 1.1s cubic-bezier(.2,.8,.2,1)}
+.pv-row:hover .pv-img{scale:1.04}
+.pv-ph{display:grid;place-items:center}
+.pv-ph span{font-family:var(--serif);font-size:clamp(2rem,5vw,4rem);color:rgba(28,43,61,.35)}
+.pv-sheen{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.1),transparent 35%,rgba(255,226,200,.18));mix-blend-mode:soft-light;transition:opacity .6s}
+.pv-row:hover .pv-sheen{opacity:.4}
+
+.pv-body{grid-column:8/13;grid-row:1;display:grid;gap:1.25rem;justify-items:start;align-content:center}
+.rev .pv-body{grid-column:1/6}
+.pv-name{overflow:hidden;padding:.02em .06em .14em;font-size:clamp(2.8rem,1.2rem + 5.2vw,6.2rem);line-height:.95;letter-spacing:-.01em}
+.pv-name span{display:block}
+.pv-meta{display:grid;gap:.55rem}
+.pv-id{font-size:.88rem;color:var(--ink-soft);padding-left:1.8rem;position:relative;letter-spacing:.02em}
+.pv-id::before{content:'';position:absolute;left:0;top:.8em;width:1.2rem;height:1px;background:var(--ink-soft)}
+.pv-tag{font-family:var(--serif);font-style:italic;font-size:clamp(1.35rem,1rem + 1.2vw,2rem);line-height:1.18;max-width:22ch}
+.pv-intro{color:var(--ink-soft);max-width:44ch;line-height:1.65}
+.pv-places{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.pv-places li{padding:.45rem 1rem;border-radius:999px;font-size:.9rem;transition:transform .35s,background .35s}
+.pv-places li:hover{transform:translateY(-3px);background:rgba(255,255,255,.9)}
+.pv-link{display:inline-flex;align-items:center;gap:.9rem;margin-top:.4rem;font-weight:600}
+.pv-link i{position:relative;display:block;width:3.2rem;height:1px;background:var(--ink);transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.pv-link i::after{content:'';position:absolute;right:0;top:-3px;width:7px;height:7px;border-top:1px solid var(--ink);border-right:1px solid var(--ink);transform:rotate(45deg)}
+.pv-row:hover .pv-link i,.pv-link:hover i{width:4.6rem}
+
+/* ---------- tablet ---------- */
+@media (max-width:1100px){
+  .pv-fig{grid-column:1/7}.rev .pv-fig{grid-column:7/13}
+  .pv-body{grid-column:7/13}.rev .pv-body{grid-column:1/7}
+  .pv-body{padding-left:clamp(0rem,1vw,1rem)}.rev .pv-body{padding-left:0;padding-right:clamp(0rem,1vw,1rem)}
+}
+/* ---------- phone / small tablet: single column, same order every time ---------- */
+@media (max-width:860px){
+  .pv-head{grid-template-columns:1fr;align-items:start}
+  .pv-dc-list{grid-template-columns:repeat(5,1fr);gap:.6rem}
+  .pv-row,.rev{display:grid;grid-template-columns:1fr;row-gap:1.8rem;margin-top:clamp(4rem,14vw,6rem)}
+  .pv-fig,.rev .pv-fig{grid-column:1;grid-row:1;justify-self:center;width:min(100%,30rem,calc(78svh * .8))}
+  .pv-body,.rev .pv-body{grid-column:1;grid-row:2;padding:0;justify-self:center;width:min(100%,30rem)}
+  .rev .pv-fig{border-radius:32px 180px 32px 180px}
+}
+@media (max-width:420px){.pv-dc-name{font-size:.72rem}}
+@media (prefers-reduced-motion:reduce){.pv-fig,.pv-img,.pv-places li,.pv-link i,.pv-dc-frag span{transition:none}}

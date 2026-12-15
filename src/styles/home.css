@@ -1,0 +1,262 @@
+.home {
+  overflow: clip;
+  --inset: clamp(1.5rem, 9vw, 12rem);
+}
+.home :is(h1, h2:not(.label), h3) {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  line-height: 1;
+}
+.home .label { letter-spacing: .19em; }
+.home :is(a, button) { scroll-margin-block: calc(var(--nav-h) + 2rem); }
+.home :is(a, button):focus-visible { opacity: 1 !important; }
+
+/* Cover */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: max(100svh, 33rem);
+  background: var(--bg);
+  color: white;
+}
+.hero__view, .hero::after, .hero__view img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.hero__view { z-index: -3; }
+.hero__view img {
+  object-fit: cover;
+  object-position: 55% 52%;
+}
+.hero::after {
+  content: '';
+  z-index: -1;
+  background: linear-gradient(#14262b4d, #21171375 32%, #15222810 51%, transparent 63%, #fbf7eedd 84%, var(--bg) 98%);
+}
+.hero__mist {
+  position: absolute;
+  z-index: -2;
+  width: 70%;
+  height: 45%;
+  background: center / 100% 100% no-repeat;
+  mask-image: radial-gradient(ellipse, #000 30%, transparent 71%);
+}
+.hero__mist--high {
+  background-image: url(/images/clouds/high-wisps.webp);
+  top: 9%;
+  left: -20%;
+  opacity: .42;
+}
+.hero__mist--low {
+  background-image: url(/images/clouds/feather-cloud.webp);
+  right: -22%;
+  top: 37%;
+  opacity: .37;
+}
+.hero__mist--bank {
+  background-image: url(/images/clouds/low-cloudbank.webp);
+  width: 124%;
+  height: 54%;
+  left: -10%;
+  top: 60%;
+  opacity: .25;
+  pointer-events: none;
+}
+.hero__mast {
+  position: absolute;
+  top: max(calc(var(--nav-h) + 2rem), 20%);
+  width: 100%;
+  text-align: center;
+}
+.hero__kicker, .opening figcaption {
+  display: flex;
+  gap: 1.25em;
+  align-items: center;
+  justify-content: center;
+}
+.hero .label, .panorama .label { color: #f4f4f4; }
+.hero__kicker i, .opening i {
+  width: 5px;
+  height: 5px;
+  transform: rotate(45deg);
+  background: currentColor;
+}
+.hero__title {
+  font-style: normal;
+  font-size: min(12vw, max(18svh, 5.9rem));
+  letter-spacing: -.037em;
+  overflow: hidden;
+  margin-top: clamp(.5rem, 1.7vh, 1.6rem);
+  white-space: nowrap;
+  padding-right: .037em;
+}
+.hero__title span { display: inline-block; }
+.hero__cta, .hero__scroll, .panorama button, .panorama__location {
+  display: inline-flex;
+  align-items: center;
+  gap: .9rem;
+}
+.panorama button svg, .door__arrow {
+  border-radius: 50%;
+  border: 1px solid #ffffff88;
+  width: 2.45rem;
+  height: 2.45rem;
+  padding: .58rem;
+  transition: color .4s, background .4s, transform .5s;
+}
+.hero__foot {
+  position: absolute;
+  bottom: clamp(1.8rem, 6vh, 5rem);
+  inset-inline: var(--gutter);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+.hero__lede {
+  font-size: clamp(.9rem, 1.08vw, 1.2rem);
+  color: var(--text);
+  line-height: 1.65;
+  text-wrap: balance;
+}
+.hero .hero__scroll { color: var(--text); }
+.hero__scroll { flex-direction: column; gap: .4rem; font-size: .65rem; }
+.hero__scroll svg { transition: transform .4s; }
+.hero__scroll:hover svg { transform: translateY(5px); }
+.hero__cta {
+  justify-self: end;
+  gap: 1.75rem;
+  padding: .92rem 1.55rem;
+  background: var(--text);
+  border: 1px solid var(--text);
+  border-radius: 4rem;
+  transition: color .35s, background .35s;
+}
+.hero .hero__cta:hover, .door:hover .door__arrow, .panorama button:hover svg {
+  color: var(--text);
+  background: white;
+}
+.panorama button:hover svg { transform: rotate(90deg); }
+
+/* Opening spread */
+#region { background: var(--coast); }
+#region:focus { outline: none; }
+.opening {
+  position: relative;
+  isolation: isolate;
+  width: min(100% - 2 * var(--inset), 92rem);
+  margin-inline: auto;
+  padding-block: clamp(5rem, 9vw, 10rem);
+  display: grid;
+  grid-template-columns: 52% 48%;
+  align-items: center;
+}
+.opening::before {
+  content: '';
+  position: absolute;
+  inset: 0 -50vw;
+  z-index: -1;
+  background: linear-gradient(var(--bg), transparent 30%, transparent 78%, #e5efec), var(--paper);
+}
+.chapter-label { display: inline-flex; align-items: center; gap: 1rem; }
+.chapter-label::before {
+  content: '';
+  width: clamp(2.4rem, 5vw, 6rem);
+  height: 1px;
+  background: currentColor;
+}
+.opening__copy { position: relative; z-index: 1; }
+.home .opening__title {
+  font-size: clamp(4.2rem, 7.6vw, 8rem);
+  letter-spacing: -.028em;
+  line-height: .97;
+  margin-block: 2rem;
+}
+.opening em { margin-left: .7em; color: var(--accent); }
+.opening p {
+  max-width: min(31ch, 83%);
+  font-size: clamp(1.09rem, 1.45vw, 1.45rem);
+  color: var(--text-2);
+  text-wrap: pretty;
+}
+.opening figure { margin: 0; }
+.opening .photo { aspect-ratio: 1; }
+.opening figcaption { justify-content: flex-end; margin-top: 1rem; font-size: .63rem; }
+.home :is(.opening, .panorama, .door) .photo__media { inset-block: -10%; }
+.home .opening .photo__shade { display: none; }
+
+/* Five adjoining, independently revealed provincial views */
+.panoramas { list-style: none; margin: 0; padding: 0; }
+.panorama {
+  --direction: to right;
+  color: white;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  min-height: clamp(30rem, 84svh, 65rem);
+  align-items: center;
+  padding: 6rem var(--inset);
+  border-block-start: 1px solid #ffffff32;
+}
+.panorama + .panorama { margin-top: clamp(.8rem, 2.3vw, 2.65rem); }
+.panorama .photo { position: absolute; inset: 0; z-index: -1; aspect-ratio: auto; }
+.panorama .photo__shade {
+  background: linear-gradient(var(--direction), #0a2027c7, #101f2683 40%, transparent 80%),
+    linear-gradient(transparent 68%, #0e21288f);
+}
+.panorama h3 {
+  font-size: clamp(5rem, 11.8vw, 14rem);
+  letter-spacing: -.045em;
+  margin: .12em 0;
+}
+.panorama p { font-size: clamp(1rem, 1.4vw, 1.5rem); text-wrap: balance; }
+.panorama button { margin-top: 2.4rem; min-height: 44px; }
+.panorama__location {
+  position: absolute;
+  bottom: var(--gutter);
+  right: var(--gutter);
+  gap: .55rem;
+  font-size: .66rem;
+}
+.panorama:nth-child(even) { --direction: to left; text-align: right; justify-content: flex-end; }
+.panorama:nth-child(even) :is(.chapter-label, button) { flex-direction: row-reverse; }
+.panorama:nth-child(even) .panorama__location { left: var(--gutter); right: auto; }
+
+@media (max-width: 760px) {
+  .home { --inset: 6.5vw; }
+  .hero { height: max(100svh, 35rem); }
+  .hero__view { height: 87%; mask-image: linear-gradient(black 80%, transparent); }
+  .hero__mist { width: 105%; height: 26%; }
+  .hero__mast { top: 22%; }
+  .hero::after {
+    background: linear-gradient(#15293240, #221d2078 29%, transparent 54%, #fbf7eeec 72%, var(--bg) 87%);
+  }
+  .hero__mist--bank { height: 36%; width: 145%; top: 55%; }
+  .home .hero__kicker { font-size: clamp(.55rem, 2.2vw, .72rem); letter-spacing: .12em; gap: .85em; }
+  .hero__title { font-size: 12.4vw; margin-top: 1.2rem; }
+  .hero__foot { grid-template-columns: auto 1fr; row-gap: 1.35rem; bottom: 4svh; }
+  .hero__lede { grid-column: 1/-1; max-width: 32ch; }
+  .hero__scroll { flex-direction: row-reverse; }
+  .hero__cta { gap: .7rem; padding: .8rem 1rem; font-size: .65rem; }
+  .opening { grid-template-columns: 1fr; gap: 3rem; }
+  .home .opening__title { font-size: clamp(3.35rem, 13vw, 5.5rem); }
+  .opening p { max-width: 32ch; }
+  .opening figure { justify-self: end; width: 87%; }
+  .opening .photo { aspect-ratio: 1; }
+  .opening figcaption { gap: .65em; letter-spacing: .08em; font-size: .58rem; }
+  .panorama { min-height: max(78svh, 29rem); align-items: flex-end; padding-bottom: 5rem; }
+  .panorama .photo__shade { background: linear-gradient(transparent, #101f258a 46%, #0b232ad6); }
+  .panorama h3 { font-size: 19vw; margin-block: .18em; }
+  .panorama button { margin-top: 1.35rem; }
+  .panorama:nth-child(2) .photo__img { object-position: 22% center !important; }
+  .panorama:nth-child(4) .photo__img { object-position: 14% center !important; }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home :is(.opening, .panorama, .door) .photo__media { inset: 0; }
+  .home :is(button, a):hover :is(svg, img) { transform: none; }
+}

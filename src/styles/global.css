@@ -1,0 +1,135 @@
+/* Keep the persistent header styled even during component hot reloads. */
+@import './navigation.css';
+
+:root {
+  /* Warm paper, coastal mist and deep teal ink. */
+  --bg: #fbf7ee;
+  --bg-2: #e2efed;
+  --card: #fffdf8;
+  --alt: #d7e6e2;
+  --text: #182d32;
+  --text-2: #374e52;
+  --muted: #475f61;
+  --border: #bccdca;
+  --accent: #206962;
+  --paper: linear-gradient(135deg, #fbf7ee 6%, #f9ecda 34%, #dceceb 70%, #edf4f1);
+  --coast: linear-gradient(145deg, #e3f0ef, #f5f7f1 48%, #fbecdb);
+
+  /* Type */
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+
+  /* Fluid type scale */
+  --fs-mega: clamp(3.25rem, 12vw, 11rem);
+  --fs-xl: clamp(2.5rem, 7vw, 6rem);
+  --fs-lg: clamp(1.75rem, 3.5vw, 3rem);
+  --fs-md: clamp(1.05rem, 1.4vw, 1.25rem);
+  --fs-label: 0.72rem;
+
+  /* Layout */
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --nav-h: 5.75rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: calc(var(--nav-h) + env(safe-area-inset-top));
+  scroll-padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom));
+  scroll-behavior: auto;
+  -webkit-text-size-adjust: 100%;
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+dl,
+dd {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+img {
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+::selection {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.label {
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+
+.skip-link {
+  position: fixed;
+  top: -4rem;
+  left: var(--gutter);
+  z-index: 200;
+  background: var(--text);
+  color: var(--bg);
+  padding: 0.6rem 1rem;
+  transition: top 0.2s;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
