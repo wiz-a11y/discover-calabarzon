@@ -1,8 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import gsap from 'gsap'
-import { reduced, useLenis } from '../../lib/smoothScroll'
+import { reduced } from '../../lib/smoothScroll'
 import ProvPhoto from '../province/ProvPhoto'
-import { useDialogFocus } from '../../lib/useDialogFocus'
+import { useLightbox } from '../lightbox/Lightbox'
 
 type Pic = { srcs: string[]; caption: string }
 
@@ -12,7 +11,8 @@ export default function GalleryCarousel({ pics, name }: { pics: Pic[]; name: str
   const n = pics.length, step = 360 / n
   const ring = useRef<HTMLDivElement>(null), wrap = useRef<HTMLDivElement>(null)
   const st = useRef({ rot: 0, v: 0, drag: false, lastX: 0, moved: 0, raf: 0, target: null as number | null, R: 520 })
-  const [front, setFront] = useState(0), [lb, setLb] = useState<number | null>(null), [R, setR] = useState(520)
+  const [front, setFront] = useState(0), [R, setR] = useState(520)
+  const { open: openLb } = useLightbox()
   const rm = reduced()
 
   const apply = useCallback(() => {
@@ -58,7 +58,9 @@ export default function GalleryCarousel({ pics, name }: { pics: Pic[]; name: str
     return () => { el.removeEventListener('pointerdown', dn); window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up) }
   }, [kick, step])  // eslint-disable-line react-hooks/exhaustive-deps
 
-  const key = (e: React.KeyboardEvent) => { if (e.key === 'ArrowRight') turn(1); if (e.key === 'ArrowLeft') turn(-1); if (e.key === 'Enter') setLb(front) }
+  // the front photo opens the shared lightbox; when it closes the ring turns to the photo that was last shown
+  const enlarge = (k: number) => openLb(pics.map(x => ({ srcs: x.srcs, alt: x.caption, caption: x.caption })), k, { onClose: i => turnTo(i) })
+  const key = (e: React.KeyboardEvent) => { if (e.key === 'ArrowRight') turn(1); if (e.key === 'ArrowLeft') turn(-1); if (e.key === 'Enter') enlarge(front) }
 
   return (
     <div className="gc" onKeyDown={key}>
@@ -66,44 +68,13 @@ export default function GalleryCarousel({ pics, name }: { pics: Pic[]; name: str
         <div className="gc-ring" ref={ring}>
           {pics.map((p, k) => (
             <button key={p.caption + k} className={`gc-item${k === front ? ' front' : ''}`} style={{ transform: `rotateY(${k * step}deg) translateZ(${R}px)` }}
-              onClick={() => { if (st.current.moved > 6) return; if (k === front) setLb(k); else turnTo(k) }} aria-label={k === front ? `Open ${p.caption} fullscreen` : `Bring ${p.caption} to the front`}>
+              onClick={() => { if (st.current.moved > 6) return; if (k === front) enlarge(k); else turnTo(k) }} aria-label={k === front ? `Open ${p.caption} fullscreen` : `Bring ${p.caption} to the front`}>
               <ProvPhoto srcs={p.srcs} alt={p.caption} label={p.caption} />
             </button>))}
         </div>
       </div>
       <p className="gc-cap" aria-live="polite">{pics[front].caption}</p>
-      <div className="gc-ctl"><button onClick={() => turn(-1)} aria-label="Previous photo">←</button><span>Drag or swipe to turn · click the front photo to enlarge</span><button onClick={() => turn(1)} aria-label="Next photo">→</button></div>
-      {lb !== null && <Lightbox pics={pics} index={lb} onIndex={setLb} onClose={() => { turnTo(lb); setLb(null) }} rm={rm} />}
-    </div>
-  )
-}
-
-function Lightbox({ pics, index, onIndex, onClose, rm }: { pics: Pic[]; index: number; onIndex: (i: number) => void; onClose: () => void; rm: boolean }) {
-  const lenis = useLenis(), box = useRef<HTMLDivElement>(null), img = useRef<HTMLDivElement>(null)
-  const [zoom, setZoom] = useState(false), n = pics.length
-  useDialogFocus(box)
-  useEffect(() => { lenis?.stop(); return () => { lenis?.start() } }, [lenis])
-  useEffect(() => { if (!rm && box.current) gsap.fromTo(box.current, { opacity: 0 }, { opacity: 1, duration: 0.5 }) }, [rm])
-  useEffect(() => { setZoom(false); if (!rm && img.current) gsap.fromTo(img.current, { scale: 0.94, opacity: 0.2 }, { scale: 1, opacity: 1, duration: 0.7, ease: 'power3.out' }) }, [index, rm])
-  useEffect(() => {
-    const k = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); if (e.key === 'ArrowRight') onIndex((index + 1) % n); if (e.key === 'ArrowLeft') onIndex((index - 1 + n) % n) }
-    window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k)
-  })
-  const pan = (e: React.PointerEvent) => {
-    if (!zoom || !img.current) return
-    const r = img.current.getBoundingClientRect()
-    img.current.style.setProperty('--px', `${(-((e.clientX - r.left) / r.width - 0.5) * 60).toFixed(1)}%`)
-    img.current.style.setProperty('--py', `${(-((e.clientY - r.top) / r.height - 0.5) * 60).toFixed(1)}%`)
-  }
-  return (
-    <div className="lb" ref={box} tabIndex={-1} role="dialog" aria-modal="true" aria-label={pics[index].caption}>
-      <div className={`lb-img${zoom ? ' zoom' : ''}`} ref={img} onPointerMove={pan} onClick={() => setZoom(z => !z)} title={zoom ? 'Click to zoom out' : 'Click to zoom in'}>
-        <ProvPhoto srcs={pics[index].srcs} alt={pics[index].caption} label={pics[index].caption} eager />
-      </div>
-      <p className="lb-cap">{pics[index].caption} <small>{index + 1} / {n} · click the photo to zoom</small></p>
-      <button className="lb-x glass" onClick={onClose} aria-label="Close">×</button>
-      <button className="lb-p glass" onClick={() => onIndex((index - 1 + n) % n)} aria-label="Previous">←</button>
-      <button className="lb-n glass" onClick={() => onIndex((index + 1) % n)} aria-label="Next">→</button>
+      <div className="gc-ctl"><button onClick={() => turn(-1)} aria-label="Previous photo">←</button><span>Drag or swipe to turn · click the front photo to enlarge it</span><button onClick={() => turn(1)} aria-label="Next photo">→</button></div>
     </div>
   )
 }

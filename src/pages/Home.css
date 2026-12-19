@@ -24,19 +24,17 @@
 .motes{position:absolute;inset:0;z-index:1;pointer-events:none}
 /* ---- title: sits between the sky and the volcano. --peak is set from the photo; --lift decides how far the summit rises into the letters ---- */
 .h-title{--lift:.66em;position:absolute;z-index:2;left:50%;translate:-50% 0;top:calc(var(--peak, 36%) - var(--lift));white-space:nowrap;pointer-events:none;
-  font-family:'Cormorant Garamond','Instrument Serif',Georgia,serif;font-weight:500;font-size:clamp(2.5rem,1.1rem + 6vw,6.9rem);line-height:.9;letter-spacing:.11em;
+  font-family:'Cormorant Garamond','Instrument Serif',Georgia,serif;font-weight:600;font-size:clamp(2.5rem,1.1rem + 6vw,6.9rem);line-height:.9;letter-spacing:.11em;
   filter:drop-shadow(0 .05em .08em rgba(255,255,255,.35)) drop-shadow(0 .06em .1em rgba(28,43,61,.28)) drop-shadow(0 .5em 1em rgba(60,90,130,.16))}
 .h-mask{display:flex;overflow:hidden;padding:.1em .1em .16em .22em}   /* left pad balances the trailing letter-spacing */
-.h-char{display:inline-block;will-change:transform;color:transparent;background:linear-gradient(180deg,#1b2f4b 0%,#27425f 52%,#5b7899 100%);
-  -webkit-background-clip:text;background-clip:text;-webkit-text-stroke:.6px rgba(255,255,255,.28)}
+.h-char{display:inline-block;will-change:transform;color:transparent;background:linear-gradient(180deg,#12223a 0%,#1d3656 55%,#45678f 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-stroke:.5px rgba(255,255,255,.16)}
 .scene-fg{z-index:3;pointer-events:none}
 .vol{position:absolute;inset:0;background-size:cover;background-position:50% 60%;background-repeat:no-repeat;transform-origin:50% 65%;
   -webkit-mask-size:cover;mask-size:cover;-webkit-mask-position:50% 60%;mask-position:50% 60%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
 /* ---- lower layer: description bottom-left, Explore button bottom-centre ---- */
 .h-ui{position:absolute;inset:0;z-index:4;pointer-events:none}
 .h-ui>*{pointer-events:auto}
-.h-sub{position:absolute;left:var(--pad);bottom:clamp(3.2rem,11vh,6.5rem);max-width:23ch;text-align:left;font-family:var(--serif);font-style:italic;font-size:clamp(1.1rem,.9rem + .9vw,1.65rem);line-height:1.28;color:var(--ink);
-  text-shadow:0 1px 18px rgba(255,255,255,.8),0 0 3px rgba(255,255,255,.55)}
 .h-cta-wrap{position:absolute;left:50%;bottom:clamp(3rem,10.5vh,6.2rem);translate:-50% 0;display:inline-block}
 .h-cta{display:inline-flex;align-items:center;gap:1rem;padding:.55rem .6rem .55rem 1.7rem;border-radius:999px;font-weight:600;transition:background .35s,box-shadow .35s}
 .h-cta:hover{background:rgba(255,255,255,.88);box-shadow:0 22px 50px -18px rgba(60,90,130,.55)}
@@ -54,8 +52,7 @@
 @keyframes flow{0%{transform:translateY(-22px)}100%{transform:translateY(60px)}}
 @media (max-width:780px){
   .h-title{letter-spacing:.07em;--lift:.62em}
-  .h-sub{left:var(--pad);right:var(--pad);max-width:20ch;bottom:calc(3.2rem + 62px + 1.4rem)}
-  .h-cta-wrap{bottom:3rem}
+    .h-cta-wrap{bottom:3rem}
   .h-scroll{display:none}
 }
 @media (prefers-reduced-motion:reduce){.h-scroll b,.h-cta-ico .a1{animation:none}}

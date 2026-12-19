@@ -5,6 +5,7 @@ import { groupByCoord, pointInPolys, type Boundary } from '../../lib/mapGeo'
 import { destCoords } from '../../data/destinationCoords'
 import ProvPhoto from '../province/ProvPhoto'
 import ErrorBoundary from '../ErrorBoundary'
+import { useZoom } from '../lightbox/Lightbox'
 import { facts, type Item } from '../explore/Viewer'
 import type { MapCtrl, MapMarker } from './ProvinceMap3D'
 import './map.css'
@@ -27,6 +28,8 @@ export default function MapSection({ slug, name, items, tint }: { slug: string; 
   const stage = useRef<HTMLDivElement>(null), tip = useRef<HTMLDivElement>(null), ctrl = useRef<MapCtrl | null>(null)
   const rm = useMemo(() => reduced(), []), gl = useMemo(() => hasWebGL(), [])
   const dev = !!(import.meta as any).env?.DEV
+  const zoom = useZoom()
+  const zItems = useMemo(() => items.map(x => ({ srcs: [`/images/${x.slug}/${x.img}.jpg`], alt: `${x.name}, ${x.loc}`, caption: `${x.name}, ${x.loc}` })), [items])
 
   useEffect(() => { let alive = true; loadBoundary().then(b => { if (alive) setBoundary(b) }); return () => { alive = false } }, [])
   useEffect(() => {
@@ -53,7 +56,6 @@ export default function MapSection({ slug, name, items, tint }: { slug: string; 
   if (boundary === undefined) return null                       // still loading
   if (boundary === null) return dev ? <MissingNotice /> : null   // no file: never draw an inaccurate map
   const sel = markers.find(m => m.key === selected) ?? null, tipM = markers.find(m => m.key === (hover ?? selected)) ?? null
-  const open = (i: number) => window.dispatchEvent(new CustomEvent('cbz-open-destination', { detail: { slug, i } }))
 
   return (
     <section className="pv-sec pv-map" aria-label={`${name} map`}>
@@ -81,12 +83,11 @@ export default function MapSection({ slug, name, items, tint }: { slug: string; 
               <button className="mp-x" onClick={() => setSelected(null)} aria-label="Close"><i /><i /></button>
               {sel.indices.map(i => (
                 <div className="mp-item" key={i}>
-                  <ProvPhoto srcs={[`/images/${items[i].slug}/${items[i].img}.jpg`]} alt={items[i].name} label={items[i].name} />
+                  <div className="mp-img" {...zoom(zItems, i)}><ProvPhoto srcs={[`/images/${items[i].slug}/${items[i].img}.jpg`]} alt={items[i].name} label={items[i].name} /></div>
                   <div>
                     <p className="ex-loc">{items[i].loc}</p><h3>{items[i].name}</h3>
                     <p className="mp-desc">{facts(items[i].desc)[0]}</p>
                     <p className="mp-prec">{coordOf(i).precision === 'site' ? 'Marker at the place itself.' : coordOf(i).precision === 'town' ? 'Marker at the centre of the town: no published site coordinates were found.' : 'Approximate marker for this stretch of coast or offshore feature.'}</p>
-                    <button className="mp-open" onClick={() => open(i)}>Open the full experience →</button>
                   </div>
                 </div>))}
             </article>)}

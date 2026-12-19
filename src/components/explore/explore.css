@@ -17,12 +17,13 @@
 .dx-info i{font-style:normal;font-family:var(--serif);font-size:1.1rem;color:var(--ink-soft)}
 .dx-info strong{font-family:var(--serif);font-weight:400;font-size:clamp(1.6rem,1.1rem + 1.4vw,2.3rem);line-height:1.05}
 .dx-info em{font-style:normal;font-size:.84rem;color:var(--ink-soft)}
-.dx-preview{position:absolute;z-index:3;left:1rem;right:1rem;bottom:1rem;display:grid;gap:.6rem;padding:1rem 1.1rem;border-radius:20px;background:rgba(255,255,255,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  font-size:.9rem;line-height:1.45;opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1)}
-.dx-preview b{font-size:.82rem;letter-spacing:.06em}
-@media (hover:hover){.dx-tile:hover .dx-preview,.dx-tile:focus-visible .dx-preview{opacity:1;transform:none}.dx-tile:hover .dx-info{transform:translateY(-1.5rem);opacity:0}.dx-info{transition:transform .5s,opacity .3s}}
+.dx-info{background:none;border:0;padding:0;text-align:left;color:inherit;font-family:inherit;cursor:pointer}
+.dx-card::after{pointer-events:none}
+/* hover description: shown above the name while the pointer is over a photo; never clickable */
+.dx-preview{position:absolute;z-index:3;left:1rem;right:1rem;top:1rem;padding:1rem 1.1rem;border-radius:20px;background:rgba(255,255,255,.84);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  font-size:.9rem;line-height:1.45;opacity:0;transform:translateY(-12px);pointer-events:none;transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1)}
+@media (hover:hover){.dx-tile:hover .dx-preview,.dx-tile:has(:focus-visible) .dx-preview{opacity:1;transform:none}}
 .dx-ctl{display:flex;align-items:center;gap:1.2rem;max-width:1360px;margin:0 auto;padding:0 var(--pad)}
-.dx-hint{font-size:.82rem;color:var(--ink-soft);white-space:nowrap}
 .dx-track{flex:1;height:2px;background:rgba(28,43,61,.14);border-radius:2px;overflow:hidden}.dx-track span{display:block;height:100%;background:var(--ink);transform-origin:left;transform:scaleX(.1)}
 .dx-btns{display:flex;gap:.5rem}.dx-btns button,.fs-arrows button,.hm-arrows button,.tj-bar>button,.gc-ctl button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(28,43,61,.2);background:rgba(255,255,255,.7);transition:background .3s,transform .3s}
 .dx-btns button:hover,.fs-arrows button:hover,.hm-arrows button:hover,.tj-bar>button:hover:not(:disabled),.gc-ctl button:hover{background:#fff;transform:translateY(-2px)}
@@ -32,7 +33,7 @@
 .vw-art{position:absolute;inset:0}.vw-cam{position:absolute;inset:0;transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
 .vw-par{position:absolute;inset:-4%;transform:translate(calc(var(--mx,0) * -26px),calc(var(--my,0) * -18px));transition:transform .5s ease-out}
 .vw-par .pp-frame{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border-radius:0}
-.vw-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,250,242,0) 40%,rgba(255,250,242,.55)),linear-gradient(0deg,rgba(255,250,242,.5),transparent 35%)}
+.vw-shade{pointer-events:none;position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,250,242,0) 40%,rgba(255,250,242,.55)),linear-gradient(0deg,rgba(255,250,242,.5),transparent 35%)}
 .vw-panel{position:absolute;z-index:2;right:clamp(1rem,3vw,3rem);top:50%;translate:0 -50%;width:min(430px,calc(100% - 2rem));max-height:calc(100% - 7rem);overflow:auto;display:grid;gap:.9rem;padding:1.6rem;border-radius:30px;background:rgba(255,255,255,.74)}
 .vw-panel h3{font-size:clamp(2.2rem,1.5rem + 2vw,3.4rem);line-height:1}.vw-count{font-size:.82rem;color:var(--ink-soft)}
 .vw-facts{list-style:none;padding:0;display:grid;gap:.5rem}
@@ -127,7 +128,7 @@
 @media (max-width:980px){
   .fs{grid-template-columns:1fr}.hm-hall{grid-template-columns:1fr}.hm-rooms{grid-auto-flow:column;overflow-x:auto;grid-auto-columns:minmax(160px,1fr);scrollbar-width:none}
   .vw-panel{top:auto;bottom:5.2rem;right:.8rem;left:.8rem;width:auto;translate:none;max-height:52%}.vw-nav{bottom:.9rem;left:.8rem}
-  .dx-hint{display:none}.tj-hint{font-size:.76rem}
+  .tj-hint{font-size:.76rem}
 }
 @media (max-width:640px){
   .fs-spots{position:static;display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem}.fs-spots li{position:static;translate:none}.fs-stage{aspect-ratio:auto}.fs-plate{position:relative;inset:auto;aspect-ratio:1/1;width:82%;margin:0 auto}

@@ -2,13 +2,13 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 
-const N = 70
+const N = 26
 function Field({ visible }: { visible: { current: boolean } }) {
   const mesh = useRef<THREE.InstancedMesh>(null)
   const dummy = useMemo(() => new THREE.Object3D(), [])
   const seeds = useMemo(() => Array.from({ length: N }, () => ({
     x: (Math.random() - 0.5) * 14, y: (Math.random() - 0.5) * 7, z: -Math.random() * 6,
-    s: 0.02 + Math.random() * 0.05, p: Math.random() * 6.28, v: 0.15 + Math.random() * 0.3 })), [])
+    s: 0.008 + Math.random() * 0.02, p: Math.random() * 6.28, v: 0.06 + Math.random() * 0.12 })), [])
   useFrame(({ clock, pointer, camera }) => {
     if (!visible.current || !mesh.current) return          // skip work when the hero is off-screen
     const t = clock.elapsedTime
@@ -24,7 +24,7 @@ function Field({ visible }: { visible: { current: boolean } }) {
   return (
     <instancedMesh ref={mesh} args={[undefined, undefined, N]}>
       <icosahedronGeometry args={[1, 1]} />
-      <meshBasicMaterial color="#fff4e0" transparent opacity={0.75} depthWrite={false} />
+      <meshBasicMaterial color="#fff4e0" transparent opacity={0.32} depthWrite={false} />
     </instancedMesh>
   )
 }

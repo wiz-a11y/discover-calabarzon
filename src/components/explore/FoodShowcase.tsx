@@ -3,6 +3,7 @@ import { reduced } from '../../lib/smoothScroll'
 import { foodDetails } from '../../data/foodDetails'
 import type { Food } from '../../data/provinceContent'
 import ProvPhoto from '../province/ProvPhoto'
+import { useZoom } from '../lightbox/Lightbox'
 
 // One dish at a time on a floating "plate": tilt it with the mouse, tap the ingredient hotspots to learn what goes into it,
 // and move between dishes with the tabs, arrows or keyboard.
@@ -10,6 +11,8 @@ export default function FoodShowcase({ slug, foods }: { slug: string; foods: Foo
   const [i, setI] = useState(0), [ing, setIng] = useState<number | null>(null)
   const stage = useRef<HTMLDivElement>(null), rm = reduced()
   const f = foods[i], list = foodDetails[f.name] ?? []
+  const zoom = useZoom()
+  const zItems = foods.map(d => ({ srcs: [`/images/${slug}/${d.img}.jpg`], alt: d.name, caption: d.name }))
   const pick = (n: number) => { setI((n + foods.length) % foods.length); setIng(null) }
   const tilt = (e: React.PointerEvent) => {
     if (rm || e.pointerType === 'touch' || !stage.current) return
@@ -23,7 +26,7 @@ export default function FoodShowcase({ slug, foods }: { slug: string; foods: Foo
     <div className="fs" onKeyDown={key}>
       <div className="fs-stage" ref={stage} onPointerMove={tilt} onPointerLeave={reset}>
         <div className="fs-plate">
-          {foods.map((d, k) => <div className={`fs-slide${k === i ? ' on' : ''}`} key={d.name} aria-hidden={k !== i}><ProvPhoto srcs={[`/images/${slug}/${d.img}.jpg`]} alt={d.name} label={d.name} /></div>)}
+          {foods.map((d, k) => <div className={`fs-slide${k === i ? ' on' : ''}`} key={d.name} aria-hidden={k !== i} {...(k === i ? zoom(zItems, k) : {})}><ProvPhoto srcs={[`/images/${slug}/${d.img}.jpg`]} alt={d.name} label={d.name} /></div>)}
         </div>
         <ul className="fs-spots" aria-label={`Ingredients of ${f.name}`}>
           {list.map((x, k) => {

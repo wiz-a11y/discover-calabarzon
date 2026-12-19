@@ -3,6 +3,8 @@ import gsap from 'gsap'
 import { reduced, useLenis } from '../../lib/smoothScroll'
 import ProvPhoto from '../province/ProvPhoto'
 import { useDialogFocus } from '../../lib/useDialogFocus'
+import { lockScroll } from '../../lib/scrollLock'
+import { useZoom } from '../lightbox/Lightbox'
 
 export type Item = { slug: string; name: string; loc: string; desc: string; img: string }
 export const facts = (d: string) => d.split(/(?<=[.!?])\s+/).filter(Boolean)
@@ -17,7 +19,9 @@ export default function Viewer({ items, index, onIndex, onClose, province }: {
   const dir = useRef(1), closing = useRef(false), first = useRef(true)
   const it = items[index], fs = facts(it.desc)
 
-  useEffect(() => { lenis?.stop(); return () => { lenis?.start() } }, [lenis])
+  useEffect(() => lockScroll(lenis), [lenis])
+  const zoom = useZoom()
+  const zItems = items.map(x => ({ srcs: [`/images/${x.slug}/${x.img}.jpg`], alt: `${x.name}, ${x.loc}`, caption: `${x.name}, ${x.loc}` }))
   useDialogFocus(root)
 
   const close = () => {
@@ -53,7 +57,7 @@ export default function Viewer({ items, index, onIndex, onClose, province }: {
     <div className="vw" ref={root} tabIndex={-1} role="dialog" aria-modal="true" aria-label={it.name} onPointerMove={move}>
       <div className="vw-art" ref={art}>
         <div className="vw-cam">
-          <div className="vw-par"><ProvPhoto srcs={[`/images/${it.slug}/${it.img}.jpg`]} alt={`${it.name}, ${it.loc}`} label={it.name} eager /></div>
+          <div className="vw-par" {...zoom(zItems, index)}><ProvPhoto srcs={[`/images/${it.slug}/${it.img}.jpg`]} alt={`${it.name}, ${it.loc}`} label={it.name} eager /></div>
         </div>
         <div className="vw-shade" />
       </div>

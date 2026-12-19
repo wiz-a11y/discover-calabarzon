@@ -16,6 +16,7 @@ const Heritage = lazy(() => import('./pages/Heritage'))
 const History = lazy(() => import('./pages/History'))
 import TransitionLayer from './components/TransitionLayer'
 import Footer from './components/Footer'
+import { LightboxProvider } from './components/lightbox/Lightbox'
 import { applyMeta, metaFor } from './lib/meta'
 import { RETURN_KEY, transition } from './lib/transition'
 
@@ -80,7 +81,7 @@ export default function App() {
     <SmoothScrollProvider>
       <IntroContext.Provider value={ready}>
         <Loader onDone={done} />
-        <Shell />
+        <LightboxProvider><Shell /></LightboxProvider>
       </IntroContext.Provider>
     </SmoothScrollProvider>
   )

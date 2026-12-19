@@ -35,13 +35,13 @@ export default function Home() {
     const ctx = gsap.context(() => {
       if (rm) return
       const chars = gsap.utils.toArray<HTMLElement>('.h-char')
-      gsap.set(chars, { yPercent: 115 })
-      gsap.set('.h-sub, .h-cta, .h-scroll, .h-credit', { opacity: 0, y: 24 })
+      gsap.set(chars, { yPercent: 115, filter: 'blur(10px)' })
+      gsap.set('.h-cta, .h-scroll, .h-credit', { opacity: 0, y: 24 })
       gsap.set('.scene', { scale: 1.14 })
       tl.current = gsap.timeline({ paused: true })
         .to('.scene', { scale: 1, duration: 8, ease: 'power2.out' }, 0)           // slow cinematic settle
-        .to(chars, { yPercent: 0, duration: 1.4, stagger: 0.05, ease: 'power4.out' }, 0.1)
-        .to('.h-sub', { opacity: 1, y: 0, duration: 1.1, ease: 'power3.out' }, 0.9)
+        .from('.h-title', { letterSpacing: '0.26em', duration: 2.8, ease: 'power3.out' }, 0)                    // the letters draw together as they rise
+        .to(chars, { yPercent: 0, filter: 'blur(0px)', clearProps: 'filter', duration: 1.7, stagger: { each: 0.06, from: 'center' }, ease: 'power4.out' }, 0.15)
         .to('.h-cta', { opacity: 1, y: 0, duration: 1, ease: 'power3.out' }, 1.15)
         .to('.h-scroll, .h-credit', { opacity: 1, y: 0, duration: 1, ease: 'power3.out' }, 1.8)
 
@@ -57,7 +57,7 @@ export default function Home() {
       gsap.to('.hz-mid', { opacity: 0.55, ease: 'none', scrollTrigger: scrub })
       gsap.fromTo('.veil', { opacity: 0 }, { opacity: 1, ease: 'none', scrollTrigger: scrub })
       gsap.to('.h-title', { yPercent: -22, opacity: 0, ease: 'none', scrollTrigger: { ...scrub, end: '+=70%' } })
-      gsap.to('.h-sub, .h-cta, .h-scroll, .h-credit', { y: -50, opacity: 0, ease: 'none', scrollTrigger: { ...scrub, end: '+=45%' } })
+      gsap.to('.h-cta, .h-scroll, .h-credit', { y: -50, opacity: 0, ease: 'none', scrollTrigger: { ...scrub, end: '+=45%' } })
 
       // clouds drift sideways forever
       gsap.utils.toArray<HTMLElement>('.cloud').forEach((c, i) =>
@@ -85,7 +85,6 @@ export default function Home() {
           <span className="h-mask" aria-hidden>{'CALABARZON'.split('').map((c, i) => <span className="h-char" key={i}>{c}</span>)}</span>
         </h1>
         <div className="h-ui">
-          <p className="h-sub">Discover the Beauty, Culture, and Heritage of Southern Luzon.</p>
           <div className="h-cta-wrap">
             <Link to="/places" className="h-cta glass">
               <span>Explore Calabarzon</span>
